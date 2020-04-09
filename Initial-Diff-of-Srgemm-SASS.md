@@ -10,6 +10,21 @@ Volta SrGemm  - 6.4 TF@fp32 on V100 (about half of peak)
 Pascal SrGemm - 3 TF@fp32 on P100 (1/4 to 1/3 of peak)
 
 ## Kernel internals:
+
+### Backgroud:
+
+In Semiring Gemm we replace the traditional multiply accumulate of Gemm
+
+```cpp
+output += in1 * in2;
+```
+
+with a min after sum:
+```cpp
+if (output > in1 + in2)
+    output = in1 + in2;
+```
+
 Gemm is doing what you would expect. for 512 total `FFMA` per register tile. There are 512 of 
 `FFMA R55, R75.reuse, R78, R55 ;`
 
