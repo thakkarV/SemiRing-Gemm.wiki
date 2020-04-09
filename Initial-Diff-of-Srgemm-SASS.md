@@ -11,7 +11,7 @@ Pascal SrGemm - 3 TF@fp32 on P100 (1/4 to 1/3 of peak)
 
 ## Kernel internals:
 
-### Backgroud:
+### Background:
 
 In Semiring Gemm we replace the traditional multiply accumulate of Gemm
 
